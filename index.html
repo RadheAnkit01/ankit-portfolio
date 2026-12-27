@@ -2,193 +2,495 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ankit Raj | Portfolio</title>
-    <meta name="description"
-        content="Ankit Raj – Android & IOS App Developer portfolio showcasing projects, skills, and experience." />
-    <meta name="author" content="Ankit Raj" />
-    <meta name="theme-color" content="#0f172a" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankit Raj — Full Stack Developer | Flutter &amp; Spring Boot</title>
+  <meta name="description"
+    content="Ankit Raj — Full Stack Developer working with Flutter and Java Spring Boot. Building cross-platform applications, REST APIs, and database-driven software." />
+  <meta name="author" content="Ankit Raj" />
+  <meta name="theme-color" content="#05060a" />
 
+  <!-- Zero-FOUC theme bootstrap: System is default for first-time visitors -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("obs-theme");
+        var pref = saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var resolved = pref === "system" ? (prefersDark ? "dark" : "light") : pref;
+        var root = document.documentElement;
+        root.dataset.themePref = pref;
+        root.dataset.theme = resolved;
+        root.style.colorScheme = resolved;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", resolved === "light" ? "#f4efe4" : "#05060a");
+      } catch (e) {}
+    })();
+  </script>
 
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/layout.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/animations.css" />
-    <link rel="stylesheet" href="css/fullscreen_image.css" />
-    <link rel="stylesheet" href="css/timeline.css" />
-    <link rel="stylesheet" href="css/certification.css" />
-    <link rel="stylesheet" href="css/contact.css">
-    <link rel="stylesheet" href="css/gallery.css">
+  <meta property="og:title" content="Ankit Raj — Full Stack Developer | Flutter &amp; Spring Boot" />
+  <meta property="og:description"
+    content="From interface to infrastructure — cross-platform Flutter applications, Spring Boot backend systems, databases, and engineering case studies." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23dab26c' stroke-width='2.5'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='9' fill='none' stroke='%23a6bedf' stroke-width='1.5' transform='rotate(-28 32 32)'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f0d399'/%3E%3C/svg%3E" />
+
+  <!-- Typography: Instrument Serif + Space Grotesk + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Lenis core stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css" />
+
+  <!-- Design System Styles -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+
+  <!-- Native Import Map (zero build step, GitHub Pages compatible) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+        "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js",
+        "gsap/SplitText": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/SplitText.js",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.mjs"
+      }
+    }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <!-- NAV -->
-    <header class="navbar">
-        <div class="container">
-            <a href="#">
-                <h1 class="logo">Ankit Raj</h1>
-            </a>
-            <nav>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#certifications">Certifications</a>
-                <a href="#timeline">Journey</a>
-                <a href="#contact">Connect With Me</a>
-                <a href="#gallery">Project Gallery</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- HERO -->
-    <section class="hero container">
-        <div class="hero-grid">
-            <div class="hero-text">
-                <h2>B.Tech CSE • Android & IOS App Development Enthusiast</h2>
-                <p>I build responsive, scalable mobile applications with clean and maintainable code.</p>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn primary" style="margin-right: 2%;">View Projects</a>
-                    <!-- <a href="#contact" class="btn primary">Connect With Me</a> -->
-                    <a href="https://github.com/RadheAnkit01" target="_blank" class="btn primary"
-                        style="margin-left: 2%;">GitHub</a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <img id="hero-image" src="assets/images/profile.png" alt="Ankit Raj" />
-            </div>
-
-        </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section container reveal">
-        <h2 class="section-title">Projects</h2>
-        <div id="projects-grid" class="projects-grid">
-            <!-- injected by JS -->
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="section container reveal">
-        <h2 class="section-title">Skills</h2>
-        <div id="skills-container" class="skills-container">
-            <!-- injected by JS -->
-        </div>
-    </section>
-
-    <!-- Certification -->
-    <section id="certifications" class="section">
-        <div class="container">
-            <h2 class="section-title">Certifications</h2>
-            <div class="cert-grid" id="certContainer"></div>
-        </div>
-    </section>
-
-    <!-- Modal -->
-    <div id="certModal" class="cert-modal hidden">
-        <div class="cert-modal-content">
-            <button class="cert-close" id="certClose">&times;</button>
-
-            <img id="certImage" src="" alt="Certificate" />
-
-            <div id="certFallback" class="cert-fallback hidden">
-                Certificate preview not available
-            </div>
-        </div>
+  <!-- Live 3D Observatory Canvas & Graceful CSS Fallback -->
+  <div class="observatory-canvas-wrap" aria-hidden="true">
+    <canvas id="observatory-canvas"></canvas>
+    <div class="observatory-fallback">
+      <div class="fallback-ring"></div>
+      <div class="fallback-ring fallback-ring--2"></div>
+      <div class="fallback-ring fallback-ring--3"></div>
     </div>
+  </div>
+  <div class="observatory-vignette" aria-hidden="true"></div>
+  <div class="observatory-grain" aria-hidden="true"></div>
 
-    <!-- timeline -->
-    <section id="timeline" class="section">
-        <div class="container">
-            <h2 class="section-title">My College Journey</h2>
+  <!-- Persistent Observatory Header -->
+  <header class="obs-header" id="site-header">
+    <div class="obs-header__inner">
+      <a href="#hero" class="brand-mark" aria-label="Ankit Raj — Back to top">
+        <span class="brand-mark__icon" id="brand-icon" aria-hidden="true"></span>
+        <span>Ankit Raj</span>
+      </a>
 
-            <div class="timeline-wrapper">
-                <div class="timeline" id="timelineContainer"></div>
+      <nav class="obs-nav" id="desktop-nav" aria-label="Primary navigation">
+        <!-- Populated from data/profile.js -->
+      </nav>
+
+      <div class="header-actions">
+        <div class="obs-clock" aria-label="Observatory status">
+          <span class="obs-clock__dot" aria-hidden="true"></span>
+          <span id="obs-clock-text">IST --:--</span>
+        </div>
+        <div id="theme-switcher-mount"></div>
+        <a id="header-github-link" class="header-github" href="https://github.com/RadheAnkit01" target="_blank"
+          rel="noopener noreferrer" aria-label="GitHub profile">
+          <!-- Icon injected -->
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu"
+    aria-hidden="true" data-lenis-prevent>
+    <nav class="mobile-drawer__nav" id="mobile-nav" aria-label="Mobile navigation">
+      <!-- Populated from data/profile.js -->
+    </nav>
+    <div class="mobile-drawer__footer">
+      <div id="mobile-theme-mount" class="mobile-drawer__theme"></div>
+      <span id="mobile-degree-label">B.Tech CSE · Semester 3</span>
+      <div class="mobile-drawer__socials" id="mobile-socials">
+        <!-- Populated from data/contact.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Right-edge Meridian Scroll Progress Rail (Desktop) -->
+  <aside class="meridian-rail" aria-hidden="true">
+    <span class="meridian-rail__index" id="meridian-index">01</span>
+    <div class="meridian-rail__track">
+      <div class="meridian-rail__fill" id="meridian-fill"></div>
+    </div>
+    <span class="meridian-rail__total">08</span>
+  </aside>
+
+  <main id="main-content">
+    <!-- 01 / HERO -->
+    <section id="hero" class="hero container" data-chapter="01">
+      <div class="hero__body">
+        <div class="hero__content" id="hero-content">
+          <!-- Populated from data/profile.js -->
+        </div>
+
+        <div class="hero__stage" aria-hidden="true">
+          <!-- Open viewing window for the 3D Equatorial Armillary Sphere -->
+        </div>
+      </div>
+
+      <div class="hero__footer">
+        <div class="hero__metrics" id="hero-metrics">
+          <!-- Computed dynamically from actual data files -->
+        </div>
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+          <span>Scroll to explore</span>
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 02 / ABOUT ME -->
+    <section id="about" class="obs-section obs-section--divided" data-chapter="02">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-eyebrow">02 / Dossier</p>
+            <h2 class="section-title">About the <span class="serif-italic">Engineer</span></h2>
+          </div>
+          <p class="section-intro">
+            Computer science foundations paired with full-stack execution across Flutter interfaces, Spring Boot services, and database systems.
+          </p>
+        </div>
+
+        <div class="about-grid" id="about-container">
+          <!-- Populated from data/profile.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / FEATURED PROJECTS & SCREEN ARCHIVE -->
+    <section id="projects" class="obs-section obs-section--divided" data-chapter="03">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-eyebrow">03 / Selected Builds</p>
+            <h2 class="section-title">Featured <span class="serif-italic">Projects</span></h2>
+          </div>
+          <p class="section-intro">
+            Case studies framed around the engineering problems they solve—architecture, REST API integration, state flow, local databases, and cross-platform delivery.
+          </p>
+        </div>
+
+        <div class="projects-showcase" id="projects-container">
+          <!-- Populated from data/projects.js -->
+        </div>
+
+        <!-- 03.B / Filterable Screen Archive with Load More / Show Less -->
+        <div id="gallery" class="gallery-subsection">
+          <div class="gallery-head" data-reveal>
+            <div>
+              <p class="section-eyebrow">03.B / Visual Telemetry</p>
+              <h3 class="gallery-title">Mobile UI &amp; Screen Archive</h3>
             </div>
+            <span class="mono-label" id="gallery-count-label">Showing 12 of 36 Screens</span>
+          </div>
+
+          <div class="filter-bar" id="gallery-filters" role="tablist" aria-label="Filter gallery screens">
+            <!-- Generated from data/gallery.js categories -->
+          </div>
+
+          <div class="gallery-grid-wrap" id="gallery-grid-wrap">
+            <div class="gallery-grid" id="gallery-grid">
+              <!-- Populated lazily from data/gallery.js -->
+            </div>
+            <div class="gallery-fade" id="gallery-fade" aria-hidden="true"></div>
+          </div>
+
+          <div class="gallery-controls hidden" id="gallery-controls">
+            <div class="gallery-progress" aria-hidden="true">
+              <div class="gallery-progress__fill" id="gallery-progress-fill"></div>
+            </div>
+            <p class="mono-label" id="gallery-status-text"></p>
+            <button type="button" class="btn btn--ghost gallery-toggle-btn" id="gallery-toggle-btn"
+              aria-expanded="false" aria-controls="gallery-grid" data-cursor="EXPAND">
+              <span id="gallery-toggle-label">View All Screens</span>
+              <span id="gallery-toggle-icon" aria-hidden="true"></span>
+            </button>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Connect With Me | Contact Section -->
-    <section id="contact" class="section container reveal">
-        <h2 class="section-title">Connect With Me</h2>
-
-        <div id="contact-container" class="all-contact"></div>
-    </section>
-    <script src="data/contactData.js"></script>
-    <script src="js/contact.js"></script>
-
-
-    <!-- Gallery Section -->
-    <!-- GALLERY -->
-    <section id="gallery" class="section container reveal">
-        <h2 class="section-title">Project Gallery</h2>
-
-        <div id="gallery-grid" class="gallery-grid">
-            <!-- injected by JS -->
+    <!-- 04 / SKILLS & TECHNOLOGIES -->
+    <section id="skills" class="obs-section obs-section--divided" data-chapter="04">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-eyebrow">04 / Technical Matrix</p>
+            <h2 class="section-title">Skills &amp; <span class="serif-italic">Technologies</span></h2>
+          </div>
+          <p class="section-intro">
+            Balanced across client interfaces, Spring Boot backend engineering, relational &amp; NoSQL databases, and container/version-control workflows.
+          </p>
         </div>
-    </section>
 
-
-
-    <!-- Thanks  -->
-    <section class="thanks-section reveal">
-        <h2 class="thanks-title">Thanks for visiting ✨</h2>
-        <p class="thanks-subtitle">
-            I appreciate you taking the time to explore my work.
-        </p>
-    </section>
-
-
-
-    <footer class="footer">
-        <p>© 2026 Ankit Raj</p>
-    </footer>
-
-
-    <div id="project-modal" class="modal hidden">
-        <div class="modal-content">
-            <button class="modal-close">&times;</button>
-
-            <h2 id="modal-title"></h2>
-
-            <p id="modal-description"></p>
-
-            <div id="modal-gallery" class="modal-gallery"></div>
-
-            <div id="modal-tech" class="modal-tech"></div>
-
-            <div class="modal-links" id="modal-links"></div>
+        <div class="core-tracks" id="skills-core-tracks" data-reveal>
+          <!-- Core Full Stack pillars rendered from data/skills.js -->
         </div>
+
+        <div class="skills-summary-bar" data-reveal>
+          <div class="filter-bar" id="skills-filters" role="tablist" aria-label="Filter skill domains">
+            <!-- Generated from data/skills.js groups -->
+          </div>
+          <span class="mono-label" id="skills-count-label">0 Technologies</span>
+        </div>
+
+        <div class="skills-grid" id="skills-container">
+          <!-- ALL skills (including AI & LLM) rendered dynamically from data/skills.js -->
+        </div>
+
+        <div class="ai-interests" id="ai-interests-container" data-reveal>
+          <!-- Populated from data/skills.js -> areasOfInterest -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / PROFESSIONAL EXPERIENCE (MANDATORY) -->
+    <section id="experience" class="obs-section obs-section--divided" data-chapter="05">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-eyebrow">05 / Orbit Log</p>
+            <h2 class="section-title">Professional <span class="serif-italic">Experience</span></h2>
+          </div>
+          <p class="section-intro">
+            A structured meridian timeline built for internships, employment, freelance engagements, and open-source roles.
+          </p>
+        </div>
+
+        <div class="filter-bar hidden" id="experience-filters" role="tablist" aria-label="Filter experience type">
+          <!-- Automatically appears when experience entries are added -->
+        </div>
+
+        <div class="experience-shell">
+          <div class="experience-spine" aria-hidden="true">
+            <div class="experience-spine__fill" id="experience-spine-fill"></div>
+          </div>
+          <div class="experience-list" id="experience-container">
+            <!-- Populated from data/experience.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / CERTIFICATIONS & ACHIEVEMENTS -->
+    <section id="certifications" class="obs-section obs-section--divided" data-chapter="06">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-eyebrow">06 / Verified Records</p>
+            <h2 class="section-title">Certifications &amp; <span class="serif-italic">Achievements</span></h2>
+          </div>
+          <p class="section-intro">
+            Verified learning paths, certificates, and future milestones—formatted automatically as new credentials are logged.
+          </p>
+        </div>
+
+        <div class="filter-bar hidden" id="cert-filters" role="tablist" aria-label="Filter credentials">
+          <!-- Automatically appears when multiple categories exist -->
+        </div>
+
+        <div class="cert-grid" id="cert-container">
+          <!-- Populated from data/certifications.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 / EDUCATION / ACADEMIC JOURNEY -->
+    <section id="journey" class="obs-section obs-section--divided" data-chapter="07">
+      <span id="timeline" class="sr-only" aria-hidden="true">Academic timeline</span>
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-eyebrow">07 / Trajectory</p>
+            <h2 class="section-title">Education &amp; <span class="serif-italic">Journey</span></h2>
+          </div>
+          <p class="section-intro">
+            Semester-by-semester progression through core computer science, data structures, databases, and backend systems.
+          </p>
+        </div>
+
+        <div class="edu-header-bar" data-reveal>
+          <p class="edu-degree" id="edu-degree-banner"></p>
+          <div class="edu-controls hidden" id="edu-controls">
+            <button type="button" class="edu-scroll-btn" id="edu-prev" aria-label="Scroll earlier semesters"></button>
+            <button type="button" class="edu-scroll-btn" id="edu-next" aria-label="Scroll later semesters"></button>
+          </div>
+        </div>
+
+        <div class="edu-track" id="edu-container">
+          <!-- Populated from data/education.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 / CONTACT -->
+    <section id="contact" class="obs-section obs-section--divided" data-chapter="08">
+      <div class="container">
+        <div class="contact-layout">
+          <div data-reveal>
+            <p class="section-eyebrow">08 / Transmission</p>
+            <h2 class="contact-headline">
+              Let's build something
+              <span class="serif-italic">worth orbiting.</span>
+            </h2>
+            <p class="contact-copy">
+              Open to Full Stack, Spring Boot backend, and Flutter internships, freelance product builds, or collaborative engineering conversations.
+            </p>
+
+            <div class="contact-channels" id="contact-channels">
+              <!-- Populated from data/contact.js -->
+            </div>
+          </div>
+
+          <div class="composer-card" data-reveal>
+            <div class="composer-card__head">
+              <h3 class="composer-card__title">Quick Message Draft</h3>
+              <span class="mono-label">Direct Mailto</span>
+            </div>
+
+            <form class="composer-form" id="contact-form" novalidate>
+              <div class="field">
+                <label for="msg-name">Your Name</label>
+                <input id="msg-name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="msg-subject">Subject</label>
+                <input id="msg-subject" name="subject" type="text" placeholder="Internship / Collaboration Inquiry"
+                  required />
+              </div>
+              <div class="field">
+                <label for="msg-body">Message</label>
+                <textarea id="msg-body" name="message" placeholder="Tell me about the role, project, or idea..."
+                  required></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary" data-magnetic data-cursor="SEND">
+                <span>Compose Email</span>
+                <span id="send-btn-icon" aria-hidden="true"></span>
+              </button>
+              <p class="composer-note">
+                Opens your default email client pre-addressed to <span id="composer-email-label"></span> — no third-party form tracking.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Epilogue -->
+    <section class="epilogue container" data-reveal>
+      <h2 class="epilogue__title">Thanks for visiting <span>the observatory.</span></h2>
+      <p class="epilogue__sub">Every build, experiment, and semester is logged as the journey unfolds.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy" id="footer-copy">© 2027 Ankit Raj — Digital Observatory</p>
+      <div class="site-footer__links" id="footer-links">
+        <!-- Populated from data/profile.js & data/contact.js -->
+      </div>
+      <a href="#hero" class="back-to-top" data-cursor="TOP">
+        <span>Back to zenith</span>
+        <span id="top-btn-icon" aria-hidden="true"></span>
+      </a>
     </div>
+  </footer>
 
-    <div id="image-viewer" class="image-viewer hidden">
-        <span class="image-close">&times;</span>
-        <img id="viewer-img" />
+  <!-- Project Case-Study Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"
+    aria-hidden="true" data-lenis-prevent>
+    <div class="modal-panel" id="project-modal-panel" data-lenis-prevent tabindex="-1">
+      <button type="button" class="modal-close" id="project-modal-close" aria-label="Close project details"></button>
+      <div id="project-modal-body"></div>
     </div>
+  </div>
 
-
-    <!-- Gallery Viewer -->
-    <div id="gallery-modal" class="gallery-modal hidden">
-        <button class="gallery-close">&times;</button>
-        <button class="gallery-nav gallery-prev">&#10094;</button>
-        <div class="gallery-viewer">
-            <img id="gallery-main-image" />
-            <div id="gallery-note" class="gallery-note"></div>
-            <div id="gallery-thumbnails" class="gallery-thumbnails"></div>
+  <!-- Certificate Preview Modal -->
+  <div class="modal-backdrop" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title"
+    aria-hidden="true" data-lenis-prevent>
+    <div class="modal-panel modal-panel--cert" data-lenis-prevent>
+      <div class="cert-modal-head">
+        <div>
+          <p class="section-eyebrow" id="cert-modal-meta">Verified Credential</p>
+          <h3 class="modal-title" id="cert-modal-title" style="font-size: clamp(1.25rem, 2.2vw, 1.75rem);"></h3>
         </div>
-        <button class="gallery-nav gallery-next">&#10095;</button>
+        <button type="button" class="modal-close" id="cert-modal-close" aria-label="Close certificate preview"></button>
+      </div>
+      <div class="cert-modal-img-wrap" id="cert-modal-media">
+        <img id="cert-modal-img" src="" alt="Certificate preview" />
+        <div id="cert-modal-plate" class="cert-embed-plate cert-embed-plate--modal hidden"></div>
+        <p id="cert-modal-fallback" class="cert-modal-fallback hidden">Certificate preview could not be loaded.</p>
+      </div>
+      <div class="modal-links" id="cert-modal-actions"></div>
     </div>
+  </div>
 
+  <!-- Lightbox Viewer (Gallery & Project Screenshots) -->
+  <div class="modal-backdrop modal-backdrop--lightbox" id="lightbox-modal" role="dialog" aria-modal="true"
+    aria-label="Image viewer" aria-hidden="true" data-lenis-prevent>
+    <div class="lightbox-shell">
+      <div class="lightbox-top">
+        <span class="lightbox-counter" id="lightbox-counter">01 / 01</span>
+        <button type="button" class="modal-close" id="lightbox-close" aria-label="Close image viewer"></button>
+      </div>
 
-    <canvas id="cursor-canvas"></canvas>
-    <script type="module" src="js/main.js"></script>
-    <script src="data/certificationData.js"></script>
-    <script src="js/certification.js"></script>
-    <script src="data/timelineData.js"></script>
-    <script src="js/timeline.js"></script>
-    <script src="data/galleryData.js"></script>
-    <script src="js/gallery.js"></script>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav" id="lightbox-prev" aria-label="Previous image"></button>
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <button type="button" class="lightbox-nav" id="lightbox-next" aria-label="Next image"></button>
+      </div>
+
+      <div class="lightbox-bottom">
+        <div class="lightbox-caption">
+          <span class="tag tag--accent hidden" id="lightbox-cat"></span>
+          <span id="lightbox-note"></span>
+        </div>
+        <div class="lightbox-thumbs" id="lightbox-thumbs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="obs-toast" id="obs-toast" role="status" aria-live="polite"></div>
+
+  <!-- Precision Observatory Reticle Cursor (Desktop only) -->
+  <div class="obs-cursor" id="obs-cursor" aria-hidden="true">
+    <div class="obs-cursor__ring" id="obs-cursor-ring">
+      <span class="obs-cursor__label" id="obs-cursor-label"></span>
+    </div>
+    <div class="obs-cursor__dot" id="obs-cursor-dot"></div>
+  </div>
+
+  <!-- Single Unified Entry Module -->
+  <script type="module" src="js/main.js"></script>
 </body>
 
 </html>

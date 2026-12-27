@@ -1,0 +1,234 @@
+/* ==========================================================================
+   Design Tokens — The Digital Observatory
+   Dark:  Obsidian Night & Champagne Brass
+   Light: Parchment Celestial Atlas & Burnished Bronze
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Palette */
+  --void: #05060a;
+  --surface-0: #080a10;
+  --surface-1: #0d1018;
+  --surface-2: #121622;
+  --surface-elevated: #171c2b;
+
+  /* Hairline Rules */
+  --border-subtle: rgba(235, 227, 210, 0.09);
+  --border-default: rgba(235, 227, 210, 0.16);
+  --border-accent: rgba(218, 178, 108, 0.42);
+  --border-accent-strong: rgba(240, 211, 153, 0.72);
+
+  /* Ink / Text (High Contrast Verified) */
+  --ink: #f3efe6;
+  --ink-secondary: #c9cad3;
+  --ink-muted: #9a9eae;
+  --ink-faint: #7d8396;
+  --ink-on-accent: #05060a;
+
+  /* Accents — Brushed Champagne Brass + Celestial Starlight */
+  --accent: #dab26c;
+  --accent-bright: #f0d399;
+  --accent-deep: #9c7a3e;
+  --accent-soft: rgba(218, 178, 108, 0.12);
+  --accent-glow: rgba(218, 178, 108, 0.24);
+  --starlight: #a6bedf;
+  --starlight-soft: rgba(166, 190, 223, 0.12);
+  --starlight-border: rgba(166, 190, 223, 0.34);
+  --starlight-border-hover: rgba(166, 190, 223, 0.6);
+  --status-live: #7ad3a8;
+  --status-live-glow: rgba(122, 211, 168, 0.7);
+  --danger: #e47c7c;
+
+  /* Semantic Surface & Backdrop Tokens */
+  --canvas-bg:
+    radial-gradient(ellipse 68% 58% at 72% 38%, rgba(218, 178, 108, 0.08) 0%, rgba(16, 22, 38, 0.28) 42%, transparent 74%),
+    radial-gradient(ellipse 55% 45% at 18% 72%, rgba(132, 160, 206, 0.07) 0%, transparent 70%),
+    linear-gradient(180deg, #05060a 0%, #070910 50%, #05060a 100%);
+  --vignette-bg:
+    radial-gradient(circle at 50% 50%, transparent 38%, rgba(5, 6, 10, 0.56) 100%),
+    linear-gradient(90deg, rgba(5, 6, 10, 0.52) 0%, rgba(5, 6, 10, 0.12) 48%, transparent 100%);
+  --grain-opacity: 0.032;
+  --header-bg: rgba(5, 6, 10, 0.86);
+  --drawer-bg: rgba(6, 7, 12, 0.97);
+  --footer-bg: rgba(5, 6, 10, 0.76);
+  --modal-backdrop-bg: rgba(4, 5, 9, 0.88);
+  --lightbox-backdrop-bg: rgba(3, 4, 7, 0.96);
+
+  --card-bg: linear-gradient(160deg, rgba(12, 15, 23, 0.97) 0%, rgba(8, 10, 16, 0.97) 100%);
+  --card-bg-alt: linear-gradient(160deg, rgba(14, 18, 28, 0.97), rgba(9, 11, 18, 0.97));
+  --card-solid: rgba(9, 11, 18, 0.97);
+  --card-solid-hover: rgba(14, 18, 28, 0.98);
+  --card-subtle-bg: rgba(13, 16, 24, 0.78);
+  --card-panel-bg: rgba(10, 13, 20, 0.92);
+  --tag-bg: rgba(255, 255, 255, 0.03);
+  --icon-box-bg: rgba(255, 255, 255, 0.045);
+  --ghost-btn-bg: rgba(13, 16, 24, 0.72);
+  --input-bg: rgba(5, 6, 10, 0.76);
+  --stage-bg:
+    radial-gradient(ellipse 75% 65% at 50% 55%, rgba(218, 178, 108, 0.09) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(17, 21, 33, 0.92), rgba(8, 10, 16, 0.96));
+  --pillar-bg: rgba(255, 255, 255, 0.024);
+  --spotlight-color: rgba(218, 178, 108, 0.09);
+  --spotlight-skill: rgba(218, 178, 108, 0.11);
+  --gallery-fade-bg: linear-gradient(
+    180deg,
+    rgba(5, 6, 10, 0) 0%,
+    rgba(5, 6, 10, 0.68) 65%,
+    rgba(5, 6, 10, 0.94) 100%
+  );
+  --fallback-ring-1: rgba(218, 178, 108, 0.24);
+  --fallback-ring-2: rgba(166, 190, 223, 0.18);
+  --device-bezel: linear-gradient(145deg, #2b2f3f, #11131b);
+  --device-border: rgba(240, 211, 153, 0.16);
+  --shadow-device: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --shadow-device-hover: 0 30px 70px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(218, 178, 108, 0.25);
+  --shadow-card: none;
+  --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow-modal: 0 36px 90px rgba(0, 0, 0, 0.75);
+  --focus-ring-soft: 0 0 0 3px rgba(218, 178, 108, 0.16);
+  --pulse-a: 0 0 0 4px rgba(218, 178, 108, 0.18);
+  --pulse-b: 0 0 0 10px rgba(218, 178, 108, 0.04);
+  --scrollbar-thumb: rgba(218, 178, 108, 0.42);
+  --cursor-ring-bg: rgba(218, 178, 108, 0.12);
+  --cursor-border: rgba(218, 178, 108, 0.55);
+
+  /* Typography */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.6875rem, 0.65rem + 0.15vw, 0.75rem);
+  --text-sm: clamp(0.8125rem, 0.78rem + 0.18vw, 0.875rem);
+  --text-base: clamp(0.95rem, 0.91rem + 0.2vw, 1.05rem);
+  --text-lg: clamp(1.1rem, 1.02rem + 0.35vw, 1.28rem);
+  --text-xl: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2vw, 3.1rem);
+  --text-3xl: clamp(2.6rem, 1.9rem + 3vw, 4.3rem);
+  --text-hero: clamp(3.8rem, 1.8rem + 8.5vw, 9.6rem);
+
+  /* Layout & Spacing */
+  --container-max: 1280px;
+  --container-pad: clamp(1.25rem, 4vw, 3.25rem);
+  --header-height: 76px;
+  --section-space: clamp(5rem, 9vw, 9.5rem);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Layers */
+  --z-canvas: 0;
+  --z-vignette: 1;
+  --z-grain: 2;
+  --z-content: 10;
+  --z-meridian: 30;
+  --z-header: 50;
+  --z-drawer: 70;
+  --z-modal: 90;
+  --z-lightbox: 100;
+  --z-toast: 110;
+  --z-cursor: 120;
+}
+
+/* --------------------------------------------------------------------------
+   Light Theme — Parchment Celestial Atlas & Burnished Bronze
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --void: #f4efe4;
+  --surface-0: #f9f6ef;
+  --surface-1: #efe9dc;
+  --surface-2: #e5ddd0;
+  --surface-elevated: #fdfbf7;
+
+  --border-subtle: rgba(24, 28, 40, 0.1);
+  --border-default: rgba(24, 28, 40, 0.17);
+  --border-accent: rgba(143, 101, 35, 0.42);
+  --border-accent-strong: rgba(111, 76, 20, 0.72);
+
+  /* High-contrast warm ink on alabaster paper */
+  --ink: #141721;           /* ~15.5:1 on #f4efe4 */
+  --ink-secondary: #2a2f3e; /* ~11.2:1 */
+  --ink-muted: #4b5263;     /* ~6.9:1 */
+  --ink-faint: #61687a;     /* ~4.85:1 (AA compliant) */
+  --ink-on-accent: #fdfaf3;
+
+  /* Burnished antique bronze + Prussian celestial blue */
+  --accent: #8f6523;
+  --accent-bright: #6f4c14;
+  --accent-deep: #5a3c0e;
+  --accent-soft: rgba(143, 101, 35, 0.1);
+  --accent-glow: rgba(143, 101, 35, 0.22);
+  --starlight: #2b5482;
+  --starlight-soft: rgba(43, 84, 130, 0.09);
+  --starlight-border: rgba(43, 84, 130, 0.28);
+  --starlight-border-hover: rgba(43, 84, 130, 0.56);
+  --status-live: #1e7f55;
+  --status-live-glow: rgba(30, 127, 85, 0.45);
+  --danger: #b83232;
+
+  --canvas-bg:
+    radial-gradient(ellipse 68% 58% at 74% 36%, rgba(186, 146, 72, 0.13) 0%, rgba(226, 217, 198, 0.35) 44%, transparent 74%),
+    radial-gradient(ellipse 55% 45% at 16% 74%, rgba(64, 102, 148, 0.09) 0%, transparent 70%),
+    linear-gradient(180deg, #f4efe4 0%, #f8f5ed 52%, #efe9dc 100%);
+  --vignette-bg:
+    radial-gradient(circle at 50% 50%, transparent 45%, rgba(212, 202, 182, 0.42) 100%),
+    linear-gradient(90deg, rgba(244, 239, 228, 0.62) 0%, rgba(244, 239, 228, 0.15) 50%, transparent 100%);
+  --grain-opacity: 0.025;
+  --header-bg: rgba(246, 242, 233, 0.86);
+  --drawer-bg: rgba(246, 242, 233, 0.98);
+  --footer-bg: rgba(239, 233, 220, 0.84);
+  --modal-backdrop-bg: rgba(20, 23, 33, 0.56);
+  --lightbox-backdrop-bg: rgba(12, 15, 23, 0.94);
+
+  --card-bg: linear-gradient(160deg, rgba(253, 251, 247, 0.98) 0%, rgba(247, 243, 234, 0.98) 100%);
+  --card-bg-alt: linear-gradient(160deg, rgba(254, 252, 248, 0.99), rgba(245, 240, 230, 0.98));
+  --card-solid: rgba(252, 250, 245, 0.98);
+  --card-solid-hover: rgba(255, 254, 251, 0.99);
+  --card-subtle-bg: rgba(253, 251, 246, 0.88);
+  --card-panel-bg: rgba(248, 244, 235, 0.94);
+  --tag-bg: rgba(24, 28, 40, 0.045);
+  --icon-box-bg: rgba(24, 28, 40, 0.05);
+  --ghost-btn-bg: rgba(253, 251, 246, 0.86);
+  --input-bg: rgba(255, 254, 251, 0.92);
+  --stage-bg:
+    radial-gradient(ellipse 75% 65% at 50% 55%, rgba(186, 146, 72, 0.14) 0%, transparent 72%),
+    linear-gradient(180deg, #ece5d6 0%, #e4dccb 100%);
+  --pillar-bg: rgba(143, 101, 35, 0.045);
+  --spotlight-color: rgba(143, 101, 35, 0.08);
+  --spotlight-skill: rgba(143, 101, 35, 0.09);
+  --gallery-fade-bg: linear-gradient(
+    180deg,
+    rgba(244, 239, 228, 0) 0%,
+    rgba(244, 239, 228, 0.72) 64%,
+    rgba(244, 239, 228, 0.96) 100%
+  );
+  --fallback-ring-1: rgba(143, 101, 35, 0.28);
+  --fallback-ring-2: rgba(43, 84, 130, 0.22);
+  --device-bezel: linear-gradient(145deg, #2d313f, #171a24);
+  --device-border: rgba(143, 101, 35, 0.22);
+  --shadow-device: 0 20px 44px rgba(24, 28, 40, 0.22);
+  --shadow-device-hover: 0 26px 52px rgba(24, 28, 40, 0.28), 0 0 0 1px rgba(143, 101, 35, 0.3);
+  --shadow-card: 0 12px 32px rgba(42, 34, 18, 0.06);
+  --shadow-elevated: 0 20px 48px rgba(42, 34, 18, 0.14);
+  --shadow-modal: 0 32px 84px rgba(20, 23, 33, 0.26);
+  --focus-ring-soft: 0 0 0 3px rgba(143, 101, 35, 0.18);
+  --pulse-a: 0 0 0 4px rgba(143, 101, 35, 0.22);
+  --pulse-b: 0 0 0 10px rgba(143, 101, 35, 0.05);
+  --scrollbar-thumb: rgba(143, 101, 35, 0.4);
+  --cursor-ring-bg: rgba(143, 101, 35, 0.11);
+  --cursor-border: rgba(143, 101, 35, 0.62);
+}

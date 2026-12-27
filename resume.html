@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankit Raj — Resume | Full Stack Developer (Flutter &amp; Spring Boot)</title>
+  <meta name="description" content="Printable resume of Ankit Raj — Full Stack Developer | Flutter & Spring Boot." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080d;
+      --paper: #ffffff;
+      --ink: #12141c;
+      --muted: #4b5263;
+      --accent: #8f6d2e;
+      --rule: #d9dde6;
+      --chip-bg: #f3f4f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(218, 178, 108, 0.45);
+      background: rgba(15, 18, 28, 0.9);
+      color: #f3efe6;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .tool-btn--primary {
+      background: #dab26c;
+      color: #05060a;
+      border-color: #dab26c;
+      font-weight: 600;
+    }
+
+    .tool-btn:hover {
+      background: #f0d399;
+      color: #05060a;
+    }
+
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 10px;
+      padding: 2.6rem 2.75rem;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+    }
+
+    .head {
+      text-align: center;
+      padding-bottom: 1.1rem;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 1.25rem;
+    }
+
+    .head h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .role-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0.25rem 0 0.6rem;
+    }
+
+    .contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem 1.1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .contact-line a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    section {
+      margin-bottom: 1.25rem;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 0.65rem;
+    }
+
+    p {
+      font-size: 0.87rem;
+      color: #242936;
+    }
+
+    .skills-list {
+      display: grid;
+      gap: 0.32rem;
+      font-size: 0.84rem;
+    }
+
+    .skills-list strong {
+      color: var(--ink);
+    }
+
+    .item {
+      margin-bottom: 0.85rem;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .item-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .item-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .item-tech {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin: 0.15rem 0 0.32rem;
+    }
+
+    ul {
+      padding-left: 1.15rem;
+      font-size: 0.82rem;
+      color: #2c3240;
+      display: grid;
+      gap: 0.22rem;
+    }
+
+    .interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    .interests li {
+      font-size: 0.78rem;
+      background: var(--chip-bg);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      color: #242936;
+    }
+
+    @media (max-width: 640px) {
+      .sheet {
+        padding: 1.5rem 1.25rem;
+      }
+      .head h1 {
+        font-size: 1.7rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheet {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0.3in 0.35in;
+        max-width: none;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toolbar">
+    <a href="index.html" class="tool-btn">← Back to Portfolio</a>
+    <button type="button" class="tool-btn tool-btn--primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header class="head">
+      <h1>ANKIT RAJ</h1>
+      <p class="role-sub">Full Stack Developer · Flutter &amp; Spring Boot</p>
+      <div class="contact-line">
+        <a href="mailto:radheankit.dev@gmail.com">radheankit.dev@gmail.com</a>
+        <a href="index.html">Portfolio</a>
+        <a href="https://github.com/RadheAnkit01" target="_blank" rel="noopener noreferrer">github.com/RadheAnkit01</a>
+        <a href="https://linkedin.com/in/radheankit01" target="_blank" rel="noopener noreferrer">@radheankit01</a>
+        <span>Delhi, India</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>About Me</h2>
+      <p>
+        Computer Science undergraduate at Physics Wallah Institute of Innovation × Medhavi Skills University with
+        hands-on experience in application development, backend engineering, and Generative AI integration. Experienced
+        in building AI-powered applications using Google's Gemini API, Flutter, Dart, Java, and Spring Boot. Developed a
+        dynamic UI generation engine that converts natural-language prompts into structured JSON and renders interactive
+        Flutter components through schema-based validation. Interested in Artificial Intelligence, LLM-powered
+        applications, workflow automation, and building practical technology solutions.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-list">
+        <p><strong>Programming Languages:</strong> Java, C, C++, Python, JavaScript, Dart</p>
+        <p><strong>Generative AI &amp; LLM Integration:</strong> Google Gemini API, LLM Integration, Prompt Engineering, Structured JSON Generation</p>
+        <p><strong>AI Application Development:</strong> JSON Parsing, Schema Validation, Dynamic UI Generation, Recursive Widget Rendering</p>
+        <p><strong>LLM Foundations (Course Study — Vizuara):</strong> PyTorch, Tokenization, Byte Pair Encoding (BPE), Embeddings &amp; Positional Encoding, Self-Attention, Causal Multi-Head Attention, Transformer Architecture, GPT Pre-training, Decoding Strategies, Classification &amp; Instruction Fine-Tuning</p>
+        <p><strong>App &amp; Frontend Development:</strong> Flutter, Provider, Riverpod, State Management, Responsive UI, HTML, CSS, Thymeleaf</p>
+        <p><strong>Backend Development:</strong> Java, Spring Boot, REST APIs, JPA, Hibernate, Firebase, Supabase</p>
+        <p><strong>Databases &amp; Caching:</strong> PostgreSQL, MongoDB, Redis, MySQL, SQLite</p>
+        <p><strong>Developer Tools &amp; Infra:</strong> Git, GitHub, Docker, Postman, VS Code, Android Studio, IntelliJ IDEA</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <article class="item">
+        <div class="item-head">
+          <h3 class="item-title">1. GenUI Flutter – AI-Powered Dynamic UI Generator</h3>
+          <span class="item-meta">Flutter · Gemini API · JSON</span>
+        </div>
+        <p class="item-tech"><strong>Technologies:</strong> Flutter, Dart, Google Gemini API, Provider, JSON</p>
+        <ul>
+          <li>Integrated Google's Gemini API to transform natural-language user prompts into structured JSON-based UI configurations.</li>
+          <li>Developed a schema-driven rendering engine that dynamically converts AI-generated JSON into Flutter widgets.</li>
+          <li>Implemented JSON parsing and property validation to verify required fields and data types before rendering components.</li>
+          <li>Built a recursive widget rendering system supporting layouts and reusable components such as Columns, Rows, Cards, and interactive MCQs.</li>
+          <li>Implemented interactive quiz components with answer selection, automatic correctness feedback, and explanations.</li>
+          <li>Managed generated UI components using Provider and configured API credentials through compile-time environment variables.</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <h3 class="item-title">2. Student Management System</h3>
+          <span class="item-meta">Java · Spring Boot · MySQL</span>
+        </div>
+        <p class="item-tech"><strong>Technologies:</strong> Java, Spring Boot, MySQL, Thymeleaf, HTML, CSS</p>
+        <ul>
+          <li>Developed a web-based application to manage student records.</li>
+          <li>Implemented CRUD operations for creating, viewing, updating, and deleting student information.</li>
+          <li>Integrated MySQL using Spring Data JPA and Hibernate.</li>
+          <li>Implemented form handling and basic input validation.</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <h3 class="item-title">3. Corona Stats Tracker &amp; MyNotes (Featured on Portfolio)</h3>
+          <span class="item-meta"><a href="https://github.com/RadheAnkit01" target="_blank" rel="noopener noreferrer">GitHub Repositories</a></span>
+        </div>
+        <ul>
+          <li>Built Corona Stats Tracker with MVVM architecture, REST API fetching, percentage pie charts, and shimmer skeleton states.</li>
+          <li>Built MyNotes with offline-first CRUD persistence using SQFlite, Path, and Provider state management.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <div class="item">
+        <div class="item-head">
+          <h3 class="item-title">Java (Basic) — HackerRank</h3>
+          <span class="item-meta">Dec 26, 2026 · <a href="https://www.hackerrank.com/certificates/f843f508a331" target="_blank" rel="noopener noreferrer">ID: F843F508A331</a></span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <h3 class="item-title">Project Based Learning - FSD - Beginner — IBM Skills Network × Physics Wallah</h3>
+          <span class="item-meta">May 29, 2026 · <a href="https://physicswallah.skillsnetwork.site/certificates/69cb4873-bd6f-4e87-96ce-106dc1abf017" target="_blank" rel="noopener noreferrer">Verify Credential</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item-head">
+          <h3 class="item-title">Medhavi Skills University × PW Institute of Innovation</h3>
+          <span class="item-meta">2025 – 2029 · Current CGPA: 8.35</span>
+        </div>
+        <p class="item-tech"><strong>B.Tech CSE (Semester 3)</strong></p>
+        <p>Relevant coursework: Data Structures &amp; Algorithms, Object-Oriented Programming (Java), Database Management Systems, Operating Systems, Computer Organization &amp; Architecture, Java Spring Boot.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Areas of Interest</h2>
+      <ul class="interests">
+        <li>Generative Artificial Intelligence</li>
+        <li>Large Language Models (LLMs)</li>
+        <li>AI-powered Application Development</li>
+        <li>Intelligent Automation</li>
+        <li>Backend Engineering &amp; Software Architecture</li>
+      </ul>
+    </section>
+  </main>
+</body>
+
+</html>
